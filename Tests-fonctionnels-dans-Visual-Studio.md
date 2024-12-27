@@ -70,8 +70,8 @@ Ici, le scénario est un exemple qui permet de contrôler l'addition entre 2 nom
 Pour le transposer à l'application Formes, on va imaginer le scénario suivant : "si je saisis la valeur 5 et que je clique sur le bouton radio "carré", je dois obtenir le périmètre 20". <br>
 <br>
 Du coup, voici ce que cela pourrait donner en modifiant le fichier précédant (et en enlevant tout ce qui n'est pas utile) :
-<pre><code>Feature: Formes
-
+<pre><code>Feature: Formes<br>
+<br>
 Scenario: Calcul perimetre carre
 	Given je saisi la valeur 5
 	When je clic sur le bouton radio carre
@@ -94,17 +94,17 @@ Voici son contenu (en enlevant les commentaires et le contenu des méthodes, car
         public void GivenTheFirstNumberIs(int number)
         {
         }
-
+<br>
         [Given("the second number is (.*)")]
         public void GivenTheSecondNumberIs(int number)
         {
         }
-
+<br>
         [When("the two numbers are added")]
         public void WhenTheTwoNumbersAreAdded()
         {
         }
-
+<br>
         [Then("the result should be (.*)")]
         public void ThenTheResultShouldBe(int result)
         {
@@ -172,7 +172,7 @@ Dans la première méthode (correspondant au Given), il faut récupérer l'objet
 <pre><code>using System.Windows.Forms;
 </code></pre>
 
-Si 'Forms' n'est pas reconnu après avoir enregistré le fichier, alors, dans l'explorateur de solutions, double cliquez sur le projet SpecFlow pour ouvrir le fichier d'extension csproj. Dans le bloc '<PropertyGroup>', par exemple juste en dessous, ajoutez :
+Si 'Forms' n'est pas reconnu après avoir enregistré le fichier, alors, dans l'explorateur de solutions, double cliquez sur le projet SpecFlow pour ouvrir le fichier d'extension csproj. Toujours dans le bloc '&lt;PropertyGroup&gt;', par exemple juste en dessous, ajoutez :
 
 <pre><code>&lt;UseWindowsForms&gt;true&lt;/UseWindowsForms&gt;
 </code></pre>
