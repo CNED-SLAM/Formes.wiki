@@ -23,12 +23,12 @@ Dans la barre de recherche, tapez "specflow". Vous devriez obtenir un seul résu
 Sélectionnez-le et cliquez sur 'Suivant'.<br>
 Dans la nouvelle fenêtre, donnez un nom au projet (traditionnellement "SpecFlow" suivi du nom du projet à tester, donc par exemple ici, "SpecFlowFormes") et gardez le chemin par défaut qui est le chemin de la solution qui contient le projet à tester.<br>
 Cliquez sur "Créer". <br>
-Dans la fenêtre suivante, "Create New SpecFlow Project", prenez les valeurs suivantes :<br>
-<ul><br>
-<li>Framework : .NET Framework 4.8</li><br>
-<li>Test Framework : MSTest</li><br>
-<li>Add FluentAssertions library : coché</li><br>
-</ul><br>
+Dans la fenêtre suivante, "Create New SpecFlow Project", prenez les valeurs suivantes :
+<ul>
+<li>Framework : .NET Framework 4.8</li>
+<li>Test Framework : MSTest</li>
+<li>Add FluentAssertions library : coché</li>
+</ul>
 Cliquez sur "Create".<br>
 Remarquez que dans la partie "Explorateur de solutions", le projet SpecFlow a été ajouté, en plus du projet à tester.
 
@@ -41,9 +41,9 @@ Dans la nouvelle fenêtre, partie "Projets > Solution", la liste des projets app
 Même si vous n'avez pas encore écrit de test, commencez par générer la solution (menu "Générer > générer la solution"). <br>
 Si vous obtenez une erreur du genre "Valeur 'nullable' non valide…", alors voici la démarche à suivre :<br>
 Faites un clic droit sur le projet 'SpecFlowFormes' > Modifier le fichier de projet.<br>
-Dans le fichier qui s'est ouvert, en dessous de la balise '<PropertyGroup>', ajoutez la ligne suivante :<br>
-<pre><code><LangVersion>10.0</LangVersion><br>
-</code></pre><br>
+Dans le fichier qui s'est ouvert, en dessous de la balise '<PropertyGroup>', ajoutez la ligne suivante :
+<pre><code>&lt;LangVersion&gt;10.0&lt;/LangVersion&gt;
+</code></pre>
 Ce groupe de balises contient déjà 3 lignes.<br>
 Enregistrez le fichier puis faites à nouveau 'Générer > Générer la solution'.<br>
 Normalement l'erreur doit disparaitre.<br>
@@ -61,30 +61,15 @@ Par la suite, plutôt que de relancer tous les tests, vous pourrez faire un clic
 
 
 <h1>4. Créer un scénario</h1>
-Pour voir à quoi ressemble un test, dans l'explorateur de solutions, projet "SpecFlow", déroulez le dossier "Features" et double cliquez sur "Calculator.feature" pour ouvrir le fichier. Vous obtenez ceci :
-<pre><code>Feature: Calculator
-![Calculator](https://specflow.org/wp-content/uploads/2020/09/calculator.png)
-Simple calculator for adding **two** numbers
-
-Link to a feature: [Calculator](SpecFlowFormes/Features/Calculator.feature)
-***Further read***: **[Learn more about how to generate Living Documentation](https://docs.specflow.org/projects/specflow-livingdoc/en/latest/LivingDocGenerator/Generating-Documentation.html)**
-
-@mytag
-Scenario: Add two numbers
-	Given the first number is 50
-	And the second number is 70
-	When the two numbers are added
-	Then the result should be 120
-</code></pre>
-
+Pour voir à quoi ressemble un test, dans l'explorateur de solutions, projet "SpecFlow", déroulez le dossier "Features" et double cliquez sur "Calculator.feature" pour ouvrir le fichier.<br>
+<br>
 Le fichier contient le code d'un scénario qui doit permettre d'exécuter automatiquement un test fonctionnel. Il est écrit en langage Gherkin pour être le plus compréhensible possible. En effet, les scénarios peuvent très bien être écrits par un non-informaticien (Product owner, par exemple) qui exprime ici ce qu'il attend au niveau fonctionnalités. <br>
 <br>
 En gros, le scénario est sous forme d'une phrase de type "Si on donne cette information (given) lors d'un traitement précis (when), on doit alors obtenir ce résultat (then)". <br>
 Ici, le scénario est un exemple qui permet de contrôler l'addition entre 2 nombres. <br>
 Pour le transposer à l'application Formes, on va imaginer le scénario suivant : "si je saisis la valeur 5 et que je clique sur le bouton radio "carré", je dois obtenir le périmètre 20". <br>
 <br>
-Du coup, voici ce que cela pourrait donner en modifiant le fichier précédant (et en enlevant tout ce qui n'est pas utile) :<br>
-<br>
+Du coup, voici ce que cela pourrait donner en modifiant le fichier précédant (et en enlevant tout ce qui n'est pas utile) :
 <pre><code>Feature: Formes
 
 Scenario: Calcul perimetre carre
@@ -99,7 +84,7 @@ Les phrases sont très claires. Et là justement vous devez vous dire "mais comm
 
 <h1>5. Écrire le code correspondant au scénario</h1>
 Le fichier feature va se lier à un fichier cs qui va contenir le code du test à exécuter et qui contient les tags en lien avec le scénario. Dans ce qui a été installé, ce fichier a déjà été créé : vous le trouverez dans le dossier "StepDefinitions" du projet SpecFlow. Pour le moment, il s'appelle "CalculatorStepDefinitions.cs". Double cliquez dessus pour l'ouvrir. <br>
-Voici son contenu (en enlevant les commentaires et le contenu des méthodes, car tout ça va changer et le but est d'abord de comprendre le lien entre les 2 fichiers) :<br>
+Voici son contenu (en enlevant les commentaires et le contenu des méthodes, car tout ça va changer et le but est d'abord de comprendre le lien entre les 2 fichiers) :
 <pre><code>namespace SpecFlowFormes.StepDefinitions
 {
     [Binding]
@@ -189,7 +174,7 @@ Dans la première méthode (correspondant au Given), il faut récupérer l'objet
 
 Si 'Forms' n'est pas reconnu après avoir enregistré le fichier, alors, dans l'explorateur de solutions, double cliquez sur le projet SpecFlow pour ouvrir le fichier d'extension csproj. Dans le bloc '<PropertyGroup>', par exemple juste en dessous, ajoutez :
 
-<pre><code><UseWindowsForms>true</UseWindowsForms>
+<pre><code>&lt;UseWindowsForms&gt;true&lt;/UseWindowsForms&gt;
 </code></pre>
 
 Enregistrez le fichier, fermez-le et retournez dans 'FormesStepDefinitions'. Normalement l'erreur doit disparaitre (pour cela, pensez à enregistrer le fichier).<br>
@@ -248,4 +233,4 @@ Remettez la bonne valeur (20) dans feature et relancez le test pour obtenir un t
 Dans la fiche sur les tests unitaires, on a vu qu'il était en fait tout à fait possible de faire des tests fonctionnels (comme l'exemple que l'on vient de montrer) sans avoir à installer SpecFlow ou quoi que ce soit d'autre. Et globalement, cela parait même plus simple à coder. <br>
 Alors pourquoi SpecFlow ? <br>
 Parce qu'il permet d'écrire un scénario compréhensible, donc qui peut même être rédigé par un "non-informaticien" (par exemple un product owner) qui pourra décrire le scénario voulu. C'est ensuite à l'informaticien de faire le lien avec le code. <br>
-Cela permet aussi de clairement séparer les tests unitaires des tests fonctionnels dans 2 projets différents car ils n'ont pas la même vocation.<br>
+Cela permet aussi de clairement séparer les tests unitaires des tests fonctionnels dans 2 projets différents car ils n'ont pas la même vocation.
