@@ -41,7 +41,7 @@ Dans la nouvelle fenêtre, partie "Projets > Solution", la liste des projets app
 Même si vous n'avez pas encore écrit de test, commencez par générer la solution (menu "Générer > générer la solution"). <br>
 Si vous obtenez une erreur du genre "Valeur 'nullable' non valide…", alors voici la démarche à suivre :<br>
 Faites un clic droit sur le projet 'SpecFlowFormes' > Modifier le fichier de projet.<br>
-Dans le fichier qui s'est ouvert, en dessous de la balise '<PropertyGroup>', ajoutez la ligne suivante :
+Dans le fichier qui s'est ouvert, en dessous de la balise '&lt;PropertyGroup&gt;', ajoutez la ligne suivante :
 <pre><code>&lt;LangVersion&gt;10.0&lt;/LangVersion&gt;
 </code></pre>
 Ce groupe de balises contient déjà 3 lignes.<br>
