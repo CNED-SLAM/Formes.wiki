@@ -120,6 +120,8 @@ Et qu'en est-il des méthodes privées ? Elles ne sont pas accessibles à partir
 <h2>4A. Ce qu'il ne faut pas faire</h2>
 Spontanément, on pourrait se dire : mettons-les en public le temps de faire les tests. Voyons un exemple. <br>
 <br>
+Pour coder le test suivant, vous avez besoin de la méthode "MajTxtPerimetre" présente dans le commit "Phase 2 : nettoyage du code en respectant les bonnes pratiques" directement accessible avec le lien suivant :<br> 
+<a href="https://github.com/CNED-SLAM/Formes/tree/5bbdc7d48e1214a8a3e96af8b2773039623f4dd9">https://github.com/CNED-SLAM/Formes/tree/5bbdc7d48e1214a8a3e96af8b2773039623f4dd9</a><br>
 Dans FrmFormes, mettez en public la méthode 'MajTxtPerimetre'. Si vous avez une erreur du type "Accessibilité incohérente : le type de paramètre IForme2D est moins accessible que la méthode", alors, allez dans l'interface 'IForme2D' et ajoutez  'public' devant 'interface'. Profitez-en pour faire de même pour les 2 autres interfaces.<br>
 De retour dans FrmFormes, il ne devrait plus y avoir d'erreur. Pensez à enregistrer. <br>
 Maintenant vous allez générer la classe de test correspondante, comme vous l'avez fait précédemment : clic droit sur le nom de la classe > Créer des tests unitaires. Pensez à bien sélectionner "MSTest" et "Corps vide", puis OK.
