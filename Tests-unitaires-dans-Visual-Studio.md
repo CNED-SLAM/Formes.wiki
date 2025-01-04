@@ -49,7 +49,7 @@ Si vous faites un copier/coller au lieu de saisir le code, il est possible qu'il
 Puis allez dans le menu "Test > Explorateur de tests". Une fenêtre s'ouvre qui va permettre de gérer les tests. Vous pouvez déplacer cette fenêtre et même la positionner au niveau des onglets où se trouvent les classes ouvertes. <br>
 Si vous déroulez totalement le test (en cliquant sur la petite flèche à gauche de "FormesTests"), vous verrez les 3 méthodes implémentées, sachant qu'une seule a été remplie pour le moment. </p>
 
-<img src=" https://github.com/user-attachments/assets/0f3d2309-b48e-455d-9b98-ef79ee03be90" alt="toutes les méthodes sont précédées d'un point d'exclamation dans un losange" />
+<img src="https://github.com/user-attachments/assets/0f3d2309-b48e-455d-9b98-ef79ee03be90" alt="toutes les méthodes sont précédées d'un point d'exclamation dans un losange" />
 
 <p>En haut à gauche de cette fenêtre se trouvent 2 flèches vertes :</p>
 <ul>
@@ -58,7 +58,7 @@ Si vous déroulez totalement le test (en cliquant sur la petite flèche à gauch
 </ul>
 <p>Vu qu'ici il n'y a pour le moment qu'un seul test, l'un ou l'autre donnera le même résultat. Cliquez sur "Exécuter". Au bout de quelques instants, vous obtenez le résultat. Si le test a réussi, vous aurez des coches vertes : </p>
 
-<img src=" https://github.com/user-attachments/assets/735f4b0e-f086-4a8b-a306-e90b9542e8ff " alt="toutes les méthodes sont précédées d'une coche blanche dans un rond vert" />
+<img src="https://github.com/user-attachments/assets/735f4b0e-f086-4a8b-a306-e90b9542e8ff " alt="toutes les méthodes sont précédées d'une coche blanche dans un rond vert" />
 
 <p>En réalité, pour exécuter les tests, il y a d'autres possibilités. Vous pouvez directement faire un clic droit sur le nom de la classe de tests dans le code, ou sur le nom de la méthode, puis sélectionner "Exécuter les tests". Seuls les tests de la classe (ou de la méthode) seront exécutés. Directement dans la classe, vous pouvez voir des coches vertes à droite des méthodes testées. Vous pouvez aussi voir le résultat dans l'onglet "Explorateur de tests". </p>
 
@@ -68,7 +68,7 @@ Si vous déroulez totalement le test (en cliquant sur la petite flèche à gauch
 <p>Parlons maintenant du résultat du test. Le test peut échouer dans 2 cas : le code de la méthode à tester n'est pas correct, le test lui-même utilise une valeur incorrecte. <br>
 Évidemment, dans la réalité, c'est normalement le code de la méthode à tester qui pose problème. Ici, on va juste modifier la valeur dans le test, en mettant 21 à la place de 20. Faites la modification et relancez le test. Vous obtenez le résultat suivant : </p>
 
-<img src=" https://github.com/user-attachments/assets/be4b0163-fc16-43e2-9be1-36b7a5d36cac " alt="la méthode PerimetreTest est récédée d'une croix blanche dans un rond rouge" />
+<img src="https://github.com/user-attachments/assets/be4b0163-fc16-43e2-9be1-36b7a5d36cac " alt="la méthode PerimetreTest est récédée d'une croix blanche dans un rond rouge" />
 
 <p>Cette fois vous obtenez des croix rouges qui signifie que le test a échoué. <br>
 Au niveau de la méthode qui a échouée (PerimetreTest), un message apparait. Si vous mettez la souris dessus ou su vous agrandissez la zone, vous pourrez le voir complètement : <br>
